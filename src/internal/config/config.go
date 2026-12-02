@@ -6,6 +6,7 @@ type Config struct {
 	MovieBaseURL string
 	HTTPAddr     string
 	GRPCAddr     string
+	DatabaseURL  string
 }
 
 func Load() Config {
@@ -13,6 +14,7 @@ func Load() Config {
 		MovieBaseURL: envOr("MOVIE_BASE_URL", "https://homeworksite.site"),
 		HTTPAddr:     envOr("HTTP_ADDR", ":8080"),
 		GRPCAddr:     envOr("GRPC_ADDR", ":9090"),
+		DatabaseURL:  envOr("DATABASE_URL", "postgres://postgres:postgres@localhost:5432/movies?sslmode=disable"),
 	}
 }
 
